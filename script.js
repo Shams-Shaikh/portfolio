@@ -261,4 +261,25 @@
             contactSubmit.textContent = 'Send Message';
         }
     });
+    // Subtle Scroll-Reveal Animations
+    const revealTargets = document.querySelectorAll(
+        '.pillar-card, .project-card, .skill-card, .timeline-item, .edu-card, .contact-box'
+    );
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.12 }
+        );
+        revealTargets.forEach((el) => {
+            el.classList.add('reveal');
+            observer.observe(el);
+        });
+    }
 })();

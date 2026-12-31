@@ -357,6 +357,12 @@ html[data-theme="light"] .icon-sun { display: none; }
     border-radius: 50%;
     background: var(--emerald);
     box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
+    animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22); }
+    50% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0.08); }
 }
 
 .hero-title {
@@ -1113,6 +1119,29 @@ html[data-theme="light"] .icon-sun { display: none; }
     border: 1px solid var(--border);
     border-radius: 10px;
     background: #ffffff;
+}
+
+/* Subtle Scroll Reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .status-dot {
+        animation: none;
+    }
 }
 
 /* Toast */
