@@ -1091,6 +1091,30 @@ html[data-theme="light"] .icon-sun { display: none; }
     gap: 6px;
 }
 
+.modal-card-wide {
+    max-width: 920px;
+    height: 88vh;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.resume-iframe {
+    flex: 1;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #ffffff;
+}
+
 /* Toast */
 .toast {
     position: fixed;

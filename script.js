@@ -164,7 +164,42 @@
         if (e.target === modal) closeModal();
     });
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+        if (e.key === 'Escape') {
+            if (modal.classList.contains('open')) closeModal();
+            if (resumeModal.classList.contains('open')) closeResumeModal();
+        }
+    });
+
+    // In-Page Resume Modal
+    const resumeModal = document.getElementById('resume-modal');
+    const openResumeBtn = document.getElementById('open-resume-modal');
+    const closeResumeBtn = document.getElementById('resume-modal-close');
+    const resumePrintBtn = document.getElementById('resume-print-btn');
+    const resumeFrame = document.getElementById('resume-frame');
+
+    function closeResumeModal() {
+        resumeModal.classList.remove('open');
+        resumeModal.setAttribute('aria-hidden', 'true');
+    }
+
+    openResumeBtn.addEventListener('click', () => {
+        if (!resumeFrame.getAttribute('src')) {
+            resumeFrame.setAttribute('src', 'resume/index.html');
+        }
+        resumeModal.classList.add('open');
+        resumeModal.setAttribute('aria-hidden', 'false');
+    });
+
+    closeResumeBtn.addEventListener('click', closeResumeModal);
+    resumeModal.addEventListener('click', (e) => {
+        if (e.target === resumeModal) closeResumeModal();
+    });
+
+    resumePrintBtn.addEventListener('click', () => {
+        if (resumeFrame.contentWindow) {
+            resumeFrame.contentWindow.focus();
+            resumeFrame.contentWindow.print();
+        }
     });
 
     // Contact Form (direct email submission via Web3Forms)
